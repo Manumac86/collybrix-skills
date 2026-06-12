@@ -1,0 +1,391 @@
+/* ============================================================
+   COLLYBRIX PRESENTATION DESIGN SYSTEM
+   Fonts: Montserrat (titulares) + Nunito (cuerpo)
+   16:9 · 1280×720 px por slide
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap');
+
+:root {
+  /* —— Paleta de marca (extraída del .pptx oficial) —— */
+  --cb-navy-900: #083C68;   /* títulos sobre degradado */
+  --cb-blue-800: #134977;
+  --cb-teal-700: #247292;
+  --cb-teal-600: #2D88A0;
+  --cb-teal-500: #369DAE;
+  --cb-cyan-500: #48C8CB;
+  --cb-cyan-400: #59F3E7;
+  --cb-mint-300: #ACF9F3;
+  --cb-mint-100: #E3FFFD;
+  --cb-accent:   #0097A7;
+
+  --cb-ink:      #1A2332;   /* texto principal en tarjetas */
+  --cb-muted:    #6B7B8D;   /* texto secundario */
+  --cb-line:     #D9D9D9;   /* bordes sutiles */
+
+  --cb-danger:    #E74C3C;  /* columna "opción cara / sin método" */
+  --cb-danger-bg: #FFE8E8;
+  --cb-success:   #2ECC71;  /* ventaja Collybrix */
+  --cb-success-bg:#E8F8F8;
+
+  /* —— Degradado distintivo Collybrix (azul → cian → blanco) —— */
+  --cb-gradient:
+    radial-gradient(130% 110% at 88% 8%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 42%),
+    linear-gradient(108deg,
+      #0B446F 0%, #1F7294 20%, #2D88A0 34%,
+      #48C8CB 50%, #71E5E2 62%, #C9FBF7 82%, #F4FFFF 100%);
+
+  --cb-radius: 16px;
+  --cb-shadow: 0 18px 48px -20px rgba(8,60,104,.55);
+  --cb-shadow-sm: 0 8px 24px -14px rgba(8,60,104,.45);
+}
+
+/* ============================================================
+   ESTRUCTURA: deck + slide
+   ============================================================ */
+* { box-sizing: border-box; }
+
+.cb-deck {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: var(--cb-ink);
+  background: #06304f;
+}
+
+.cb-slide {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  /* Fondo CLARO y aireado para slides de contenido (máxima legibilidad) */
+  background:
+    radial-gradient(135% 120% at 100% 0%, rgba(89,243,231,.30) 0%, rgba(89,243,231,0) 40%),
+    radial-gradient(120% 130% at 0% 100%, rgba(36,114,146,.14) 0%, rgba(36,114,146,0) 42%),
+    linear-gradient(135deg, #F4FFFE 0%, #E7FBFA 55%, #DCF6F8 100%);
+  padding: 64px 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Marca de agua: colibrí en la esquina (versión navy sobre fondo claro) */
+.cb-slide::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -80px;
+  width: 340px;
+  height: 340px;
+  background: url('assets/logo-navy.png') no-repeat center / contain;
+  opacity: .06;
+  pointer-events: none;
+}
+.cb-slide.cb-no-watermark::after { display: none; }
+
+/* Colibrí destacado (img real) — para divisores de sección y cierre */
+.cb-bird {
+  position: absolute;
+  right: 90px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: auto;
+  pointer-events: none;
+}
+.cb-bird--lg { width: 360px; }
+
+/* Numeración de página */
+.cb-pagenum {
+  position: absolute;
+  right: 28px; bottom: 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: var(--cb-navy-900);
+  opacity: .55;
+}
+.cb-slide--hero .cb-pagenum { color: #fff; opacity: .7; }
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+.cb-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--cb-teal-700);
+  margin: 0 0 14px;
+}
+.cb-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--cb-navy-900);
+  margin: 0;
+}
+.cb-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--cb-teal-700);
+  margin: 10px 0 0;
+  max-width: 70ch;
+}
+.cb-eyebrow {           /* "Lo que incluye:" */
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--cb-teal-600);
+  margin: 18px 0 12px;
+}
+
+/* ============================================================
+   1 · SLIDE PORTADA (hero)
+   ============================================================ */
+.cb-slide--hero {
+  justify-content: center;
+  background:
+    radial-gradient(120% 120% at 90% 10%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 45%),
+    linear-gradient(115deg, #07375c 0%, #115379 30%, #1F7294 55%, #2D88A0 78%, #48C8CB 100%);
+}
+.cb-slide--hero .cb-title { color: #fff; font-size: 60px; font-weight: 300; }
+.cb-slide--hero .cb-title strong { font-weight: 600; }
+.cb-slide--hero .cb-tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: .14em;
+  color: rgba(255,255,255,.85);
+  margin-top: 28px;
+}
+.cb-slide--hero .cb-meta {
+  position: absolute; left: 72px; bottom: 56px;
+  font-family: 'Nunito', sans-serif; font-weight: 600;
+  color: rgba(255,255,255,.8); font-size: 15px;
+}
+.cb-slide--hero::after { background-image: url('assets/logo-white.png'); opacity: .16; width: 480px; height: 480px; right: -40px; bottom: -60px; }
+
+/* ============================================================
+   2 · DIVISOR DE SECCIÓN
+   ============================================================ */
+.cb-slide--section {
+  justify-content: center;
+  background:
+    radial-gradient(120% 120% at 88% 12%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 48%),
+    linear-gradient(115deg, #07375c 0%, #115379 32%, #247292 60%, #369DAE 100%);
+}
+.cb-slide--section .cb-title { color: #fff; font-size: 52px; font-weight: 300; max-width: 62%; }
+.cb-slide--section .cb-kicker { color: var(--cb-mint-300); }
+
+/* ============================================================
+   3 · ENCABEZADO de slide de contenido
+   ============================================================ */
+.cb-head { margin-bottom: 24px; }
+
+/* ============================================================
+   4 · BULLETS con icono
+   ============================================================ */
+.cb-bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cb-bullets li {
+  display: flex; gap: 14px; align-items: flex-start;
+  font-size: 16px; line-height: 1.45; color: var(--cb-ink);
+}
+.cb-bullets li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 11px; height: 11px; margin-top: 6px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--cb-cyan-400), var(--cb-teal-600));
+}
+.cb-bullets li b, .cb-bullets li strong { color: var(--cb-navy-900); font-weight: 700; }
+
+/* Layout dos columnas: ilustración + bullets */
+.cb-cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; flex: 1; align-items: center; }
+.cb-cols .cb-figure {
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.65);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow-sm);
+  height: 100%;
+  padding: 28px;
+}
+.cb-cols .cb-figure img { max-width: 100%; max-height: 320px; }
+
+/* ============================================================
+   5 · TARJETAS (grid)
+   ============================================================ */
+.cb-grid { display: grid; gap: 20px; flex: 1; align-content: start; }
+.cb-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.cb-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.cb-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.cb-card {
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow-sm);
+  padding: 22px 24px;
+}
+.cb-card .cb-card-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--cb-cyan-400), var(--cb-teal-600));
+  color: #fff; font-size: 20px; margin-bottom: 14px;
+}
+.cb-card h3 {
+  font-family: 'Montserrat', sans-serif; font-weight: 600;
+  font-size: 18px; color: var(--cb-navy-900); margin: 0 0 8px;
+}
+.cb-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--cb-muted); }
+
+/* ============================================================
+   6 · FILAS con icono (¿Por qué Collybrix?)
+   ============================================================ */
+.cb-rows { display: grid; gap: 14px; flex: 1; align-content: center; }
+.cb-row {
+  display: flex; gap: 18px; align-items: center;
+  background: rgba(255,255,255,.78);
+  border-radius: 14px;
+  box-shadow: var(--cb-shadow-sm);
+  padding: 16px 22px;
+}
+.cb-row .cb-row-icon {
+  flex: 0 0 auto;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--cb-cyan-400), var(--cb-teal-700));
+  color: #fff; font-size: 20px;
+}
+.cb-row h3 { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 17px; color: var(--cb-navy-900); margin: 0 0 3px; }
+.cb-row p { margin: 0; font-size: 14px; color: var(--cb-muted); line-height: 1.4; }
+
+/* ============================================================
+   7 · COMPARATIVA (columna roja vs columna Collybrix)
+   ============================================================ */
+.cb-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; flex: 1; }
+.cb-compare .cb-col {
+  border-radius: var(--cb-radius);
+  padding: 24px 26px;
+  box-shadow: var(--cb-shadow-sm);
+  display: flex; flex-direction: column;
+}
+.cb-col--bad { background: var(--cb-danger-bg); border: 1px solid #f6c9c4; }
+.cb-col--good { background: var(--cb-success-bg); border: 1px solid #bce8e4; }
+.cb-col .cb-col-label {
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 15px;
+  text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px;
+}
+.cb-col--bad  .cb-col-label { color: var(--cb-danger); }
+.cb-col--good .cb-col-label { color: var(--cb-teal-700); }
+.cb-col .cb-price {
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 34px;
+  line-height: 1; margin: 0 0 4px;
+}
+.cb-col--bad  .cb-price { color: var(--cb-danger); }
+.cb-col--good .cb-price { color: var(--cb-success); }
+.cb-col .cb-price small { font-size: 14px; font-weight: 600; color: var(--cb-muted); display:block; margin-top:6px; }
+.cb-col ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+.cb-col li { display: flex; gap: 10px; font-size: 14px; line-height: 1.4; color: var(--cb-ink); }
+.cb-col li::before { font-weight: 700; flex: 0 0 auto; }
+.cb-col--bad  li::before { content: "✕"; color: var(--cb-danger); }
+.cb-col--good li::before { content: "✓"; color: var(--cb-success); }
+
+/* Banner inferior de conclusión */
+.cb-banner {
+  margin-top: 22px;
+  background: linear-gradient(100deg, #0B446F, #247292);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 26px;
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px;
+  text-align: center;
+  box-shadow: var(--cb-shadow-sm);
+}
+
+/* ============================================================
+   8 · STAT callouts grandes
+   ============================================================ */
+.cb-stats { display: grid; grid-auto-flow: column; gap: 28px; flex: 1; align-content: center; }
+.cb-stat { text-align: left; }
+.cb-stat .cb-stat-num {
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 64px;
+  line-height: 1; color: var(--cb-navy-900);
+  background: linear-gradient(120deg, #0B446F, #2D88A0);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.cb-stat .cb-stat-label { font-size: 15px; color: var(--cb-muted); margin-top: 8px; max-width: 22ch; }
+
+/* ============================================================
+   9 · SLIDE DE CIERRE
+   ============================================================ */
+.cb-slide--closing {
+  justify-content: center; align-items: flex-start;
+  background:
+    radial-gradient(120% 120% at 85% 12%, rgba(255,255,255,.32) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(115deg, #07375c 0%, #115379 34%, #247292 62%, #369DAE 100%);
+}
+.cb-slide--closing .cb-logo-mark { display: none; }
+.cb-slide--closing .cb-title { color: #fff; font-size: 56px; font-weight: 300; max-width: 60%; }
+.cb-slide--closing .cb-subtitle { color: rgba(255,255,255,.88); font-size: 20px; max-width: 56%; }
+.cb-slide--closing .cb-cta {
+  margin-top: 26px; font-family: 'Montserrat', sans-serif; font-weight: 600;
+  font-size: 22px; color: var(--cb-mint-300);
+}
+
+/* ============================================================
+   CHROME INTERACTIVO (solo pantalla)
+   ============================================================ */
+.cb-viewport {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: #052438;
+}
+.cb-stage {
+  position: relative;
+  transform-origin: center center;
+  box-shadow: 0 40px 120px -30px rgba(0,0,0,.7);
+}
+.cb-deck--interactive .cb-slide { display: none; }
+.cb-deck--interactive .cb-slide.is-active { display: flex; }
+
+.cb-controls {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; z-index: 50;
+  background: rgba(8,60,104,.78); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px; padding: 8px 14px;
+  font-family: 'Nunito', sans-serif; color: #fff;
+}
+.cb-controls button {
+  border: none; background: rgba(255,255,255,.12); color: #fff;
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  font-size: 18px; display: grid; place-items: center; transition: background .15s;
+}
+.cb-controls button:hover { background: rgba(89,243,231,.35); }
+.cb-controls .cb-counter { font-weight: 700; font-size: 14px; min-width: 54px; text-align: center; letter-spacing: .05em; }
+.cb-progress {
+  position: fixed; top: 0; left: 0; height: 4px; z-index: 60;
+  background: linear-gradient(90deg, var(--cb-cyan-400), var(--cb-teal-600));
+  transition: width .25s ease;
+}
+.cb-hint {
+  position: fixed; bottom: 22px; right: 22px; z-index: 50;
+  font-family: 'Nunito', sans-serif; font-size: 12px; color: rgba(255,255,255,.55);
+}
+
+/* ============================================================
+   IMPRESIÓN / PDF  (1 slide por página apaisada)
+   ============================================================ */
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  .cb-controls, .cb-progress, .cb-hint { display: none !important; }
+  .cb-viewport { position: static; display: block; background: #fff; }
+  .cb-stage { transform: none !important; box-shadow: none; }
+  .cb-deck--interactive .cb-slide { display: flex !important; }
+  .cb-slide { page-break-after: always; break-after: page; }
+  .cb-slide:last-child { page-break-after: auto; }
+}

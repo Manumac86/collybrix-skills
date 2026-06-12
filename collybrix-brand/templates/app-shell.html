@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collybrix · App Shell</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin:0; background: var(--cb-bg-light); }
+  .app { display:grid; grid-template-columns: 248px 1fr; min-height:100vh; }
+  /* Sidebar */
+  .side { background: var(--cb-surface-dark); color: var(--cb-on-dark); padding:22px 16px; display:flex; flex-direction:column; gap:6px; }
+  .side__brand { display:flex; align-items:center; gap:10px; padding:6px 10px 22px; }
+  .side__brand img { height:30px; }
+  .side__brand span { font-family: var(--cb-font-display); font-weight:600; color:#fff; font-size:18px; }
+  .nav-item { display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:12px; color: var(--cb-on-dark-muted); text-decoration:none; font-weight:600; font-size:14px; }
+  .nav-item:hover { background: rgba(255,255,255,.06); color:#fff; }
+  .nav-item.active { background: var(--cb-gradient-brand); color:#fff; }
+  .nav-item .ic { width:20px; text-align:center; }
+  .side__foot { margin-top:auto; font-size:12px; color: rgba(234,246,248,.45); padding:10px; }
+  /* Main */
+  .main { display:flex; flex-direction:column; }
+  .topbar { background:#fff; border-bottom:1px solid var(--cb-line); padding:14px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .topbar h2 { margin:0; }
+  .content { padding:28px; }
+  .kpi { display:grid; grid-template-columns: repeat(4,1fr); gap:18px; margin-bottom:24px; }
+  .kpi .cb-card { padding:20px; }
+  .kpi .delta { font-size:13px; font-weight:700; }
+  .up { color: var(--cb-success); } .down { color: var(--cb-danger); }
+  table.cb-table { width:100%; border-collapse:collapse; background:#fff; border-radius: var(--cb-radius-lg); overflow:hidden; box-shadow: var(--cb-shadow-sm); }
+  .cb-table th { text-align:left; font-family: var(--cb-font-display); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--cb-muted); padding:14px 18px; background: var(--cb-surface-2); }
+  .cb-table td { padding:14px 18px; border-top:1px solid var(--cb-line); font-size:14px; color: var(--cb-ink); }
+  @media (max-width:820px){ .app{grid-template-columns:1fr} .side{display:none} .kpi{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body class="cb">
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="side__brand">
+      <img src="../brand/logos/icon-white.png" alt=""><span>Collybrix</span>
+    </div>
+    <a class="nav-item active" href="#"><span class="ic">▤</span> Dashboard</a>
+    <a class="nav-item" href="#"><span class="ic">◷</span> Proyectos</a>
+    <a class="nav-item" href="#"><span class="ic">◈</span> CRM</a>
+    <a class="nav-item" href="#"><span class="ic">€</span> Cash flow</a>
+    <a class="nav-item" href="#"><span class="ic">▲</span> Reporting</a>
+    <div class="side__foot">v1.0 · Collybrix</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <h2 class="cb-h3">Dashboard</h2>
+      <div class="row" style="display:flex;gap:12px;align-items:center">
+        <input class="cb-input" placeholder="Buscar…" style="width:220px">
+        <a class="cb-btn cb-btn--primary cb-btn--sm">+ Nuevo</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="kpi">
+        <div class="cb-card"><div class="cb-stat__num" style="font-size:2rem">€128K</div><div class="cb-stat__label">Ingresos · <span class="delta up">+12%</span></div></div>
+        <div class="cb-card"><div class="cb-stat__num" style="font-size:2rem">34</div><div class="cb-stat__label">Deals activos · <span class="delta up">+5</span></div></div>
+        <div class="cb-card"><div class="cb-stat__num" style="font-size:2rem">12</div><div class="cb-stat__label">Sprints · <span class="delta down">-2</span></div></div>
+        <div class="cb-card"><div class="cb-stat__num" style="font-size:2rem">96%</div><div class="cb-stat__label">On-time · <span class="delta up">+3%</span></div></div>
+      </div>
+
+      <table class="cb-table">
+        <thead><tr><th>Cliente</th><th>Proyecto</th><th>Estado</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Padmi</td><td>Backoffice</td><td><span class="cb-badge cb-badge--accent">Activo</span></td><td>€42K</td></tr>
+          <tr><td>CellArts</td><td>iSperm</td><td><span class="cb-badge">En curso</span></td><td>€28K</td></tr>
+          <tr><td>Mirlo Legal</td><td>Plataforma</td><td><span class="cb-badge">En curso</span></td><td>€19K</td></tr>
+          <tr><td>Davara &amp; Davara</td><td>Consulting</td><td><span class="cb-badge cb-badge--accent">Activo</span></td><td>€24K</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

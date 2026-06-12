@@ -1,0 +1,97 @@
+/* ============================================================
+   COLLYBRIX · DESIGN TOKENS
+   Fuente única de verdad de la identidad. Impórtalo en cualquier
+   pieza (web, app, landing, email-preview, presentación).
+   Uso:  <link rel="stylesheet" href="tokens.css">  o  @import.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* —————————————————————————— PALETA ——————————————————————————
+     Escala teal/cian de Collybrix (de oscuro a claro).            */
+  --cb-navy-900: #07375C;
+  --cb-navy-800: #0B446F;   /* azul profundo — base del degradado */
+  --cb-blue-800: #134977;
+  --cb-teal-700: #1F7294;
+  --cb-teal-600: #247292;
+  --cb-teal-500: #2D88A0;
+  --cb-teal-400: #369DAE;
+  --cb-cyan-500: #48C8CB;
+  --cb-cyan-400: #59F3E7;
+  --cb-cyan-300: #71E5E2;   /* cian brillante — punta del degradado */
+  --cb-mint-300: #ACF9F3;
+  --cb-mint-200: #C9FBF7;
+  --cb-mint-100: #E3FFFD;
+
+  /* —————————————————————— ROLES SEMÁNTICOS ———————————————————— */
+  --cb-primary:        var(--cb-teal-700);
+  --cb-primary-strong: var(--cb-navy-800);
+  --cb-accent:         var(--cb-cyan-400);
+
+  /* Neutros / tinta */
+  --cb-ink:        #1A2332;   /* texto principal sobre claro */
+  --cb-ink-soft:   #3A4654;
+  --cb-muted:      #6B7B8D;   /* texto secundario */
+  --cb-line:       #D9E2E8;   /* bordes sutiles */
+  --cb-surface:    #FFFFFF;
+  --cb-surface-2:  #F4FBFB;   /* superficie clara teñida */
+  --cb-bg-light:   #EAF7F7;
+
+  /* Superficies oscuras (modo marca oscuro) */
+  --cb-surface-dark:   #07283F;
+  --cb-surface-dark-2: #0C3450;
+  --cb-on-dark:        #EAF6F8;
+  --cb-on-dark-muted:  rgba(234,246,248,.66);
+
+  /* Estados */
+  --cb-success:    #2ECC71;  --cb-success-bg: #E8F8F8;
+  --cb-danger:     #E74C3C;  --cb-danger-bg:  #FFE8E8;
+  --cb-warning:    #F4A734;
+  --cb-info:       var(--cb-teal-500);
+
+  /* —————————————————————— DEGRADADOS ———————————————————————— */
+  --cb-gradient-brand:   linear-gradient(120deg, #0B446F 0%, #1F7294 38%, #2D88A0 60%, #48C8CB 100%);
+  --cb-gradient-bright:  linear-gradient(120deg, #1F7294 0%, #48C8CB 55%, #71E5E2 100%);
+  --cb-gradient-hero:
+    radial-gradient(120% 120% at 90% 10%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(115deg, #07375c 0%, #115379 32%, #247292 62%, #369DAE 100%);
+  /* Fondo claro y aireado para superficies de contenido */
+  --cb-gradient-soft:
+    radial-gradient(135% 120% at 100% 0%, rgba(89,243,231,.28) 0%, rgba(89,243,231,0) 40%),
+    radial-gradient(120% 130% at 0% 100%, rgba(36,114,146,.12) 0%, rgba(36,114,146,0) 42%),
+    linear-gradient(135deg, #F4FFFE 0%, #E7FBFA 55%, #DCF6F8 100%);
+  /* Para clip de texto en titulares/números */
+  --cb-gradient-text:    linear-gradient(120deg, #0B446F, #2D88A0);
+
+  /* —————————————————————— TIPOGRAFÍA ———————————————————————— */
+  --cb-font-display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cb-font-body:    'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Fallbacks 100% web-safe para email */
+  --cb-font-email:   Arial, 'Helvetica Neue', Helvetica, sans-serif;
+
+  --cb-fw-light: 300; --cb-fw-regular: 400; --cb-fw-medium: 500;
+  --cb-fw-semibold: 600; --cb-fw-bold: 700;
+
+  /* Escala tipográfica (rem, base 16px) */
+  --cb-text-xs:  .75rem;   --cb-text-sm: .875rem; --cb-text-base: 1rem;
+  --cb-text-lg:  1.125rem; --cb-text-xl: 1.375rem; --cb-text-2xl: 1.75rem;
+  --cb-text-3xl: 2.25rem;  --cb-text-4xl: 3rem;    --cb-text-5xl: 3.75rem;
+  --cb-leading-tight: 1.12; --cb-leading-snug: 1.3; --cb-leading-normal: 1.55;
+
+  /* —————————————————————— ESPACIADO / FORMA ———————————————————— */
+  --cb-space-1: 4px;  --cb-space-2: 8px;  --cb-space-3: 12px; --cb-space-4: 16px;
+  --cb-space-5: 20px; --cb-space-6: 24px; --cb-space-8: 32px; --cb-space-10: 40px;
+  --cb-space-12: 48px; --cb-space-16: 64px; --cb-space-20: 80px;
+
+  --cb-radius-sm: 8px;  --cb-radius: 14px;  --cb-radius-lg: 20px;
+  --cb-radius-xl: 28px; --cb-radius-pill: 999px;
+
+  --cb-shadow-sm: 0 6px 18px -12px rgba(8,60,104,.40);
+  --cb-shadow:    0 14px 36px -18px rgba(8,60,104,.45);
+  --cb-shadow-lg: 0 28px 70px -28px rgba(8,60,104,.55);
+  --cb-ring:      0 0 0 3px rgba(89,243,231,.45);
+
+  --cb-container: 1200px;
+  --cb-ease: cubic-bezier(.22,.61,.36,1);
+}

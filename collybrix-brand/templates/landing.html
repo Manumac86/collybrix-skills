@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collybrix — Tu partner técnico</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin: 0; background: var(--cb-surface); }
+  /* Hero */
+  .hero { background: var(--cb-gradient-hero); color: var(--cb-on-dark); position: relative; overflow: hidden; }
+  .hero__bird { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 460px; opacity: .9; pointer-events: none; }
+  .hero__inner { position: relative; z-index: 2; padding-block: 96px 110px; max-width: 640px; }
+  .hero h1 { font-size: clamp(2.6rem, 5vw, 3.9rem); }
+  .hero .cb-lead { margin: 18px 0 30px; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  /* Feature cards */
+  .feature h4 { margin: 0 0 8px; }
+  .feature p { margin: 0; }
+  /* Compare band */
+  .band { background: var(--cb-gradient-brand); color: #fff; border-radius: var(--cb-radius-xl); padding: 48px; text-align: center; }
+  @media (max-width: 820px) { .hero__bird { opacity: .18; } }
+</style>
+</head>
+<body class="cb">
+
+<!-- NAV + HERO -->
+<header class="hero cb-on-dark">
+  <div class="cb-container">
+    <nav class="cb-nav">
+      <a class="cb-nav__brand" href="#"><img src="../brand/logos/lockup-horizontal-white.png" alt="Collybrix" style="height:30px"></a>
+      <div class="cb-nav__links">
+        <a href="#servicios">Servicios</a>
+        <a href="#porque">Por qué</a>
+        <a href="#contacto">Contacto</a>
+        <a class="cb-btn cb-btn--on-dark cb-btn--sm" href="#contacto">Hablemos</a>
+      </div>
+    </nav>
+    <div class="hero__inner">
+      <span class="cb-badge cb-badge--dark">Aceleradora técnica</span>
+      <h1 class="cb-h1" style="margin-top:18px">Tu co-fundador técnico, desde el día uno.</h1>
+      <p class="cb-lead">CTO-as-a-Service, software factory y formación en IA para construir, lanzar y escalar tu producto sin montar un equipo desde cero.</p>
+      <div class="cta-row">
+        <a class="cb-btn cb-btn--on-dark cb-btn--lg" href="#contacto">Agenda una llamada</a>
+        <a class="cb-btn cb-btn--outline cb-btn--on-dark cb-btn--lg" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </div>
+  <img class="hero__bird" src="../brand/logos/icon-white.png" alt="">
+</header>
+
+<!-- SERVICIOS -->
+<section class="cb-section" id="servicios">
+  <div class="cb-container">
+    <span class="cb-kicker">Qué ofrecemos</span>
+    <h2 class="cb-h2" style="margin:10px 0 36px">Un portafolio modular</h2>
+    <div class="cb-grid cb-grid--4">
+      <div class="cb-card cb-card--hover feature"><div class="cb-card__icon">◆</div><h4 class="cb-h4">CTO-as-a-Service</h4><p class="cb-body">Liderazgo técnico, arquitectura escalable y decisiones de producto.</p></div>
+      <div class="cb-card cb-card--hover feature"><div class="cb-card__icon">▣</div><h4 class="cb-h4">Software Factory</h4><p class="cb-body">Desarrollo a medida end-to-end e integraciones.</p></div>
+      <div class="cb-card cb-card--hover feature"><div class="cb-card__icon">◈</div><h4 class="cb-h4">Consulting</h4><p class="cb-body">Asesoramiento, integración y análisis de impacto.</p></div>
+      <div class="cb-card cb-card--hover feature"><div class="cb-card__icon">▲</div><h4 class="cb-h4">Training</h4><p class="cb-body">Capacitación práctica en IA por departamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ + STATS -->
+<section class="cb-section cb-surface-soft" id="porque">
+  <div class="cb-container">
+    <div class="cb-grid cb-grid--2" style="align-items:center;gap:48px">
+      <div>
+        <span class="cb-kicker">Por qué Collybrix</span>
+        <h2 class="cb-h2" style="margin:10px 0 18px">Mentalidad de producto, no de proyecto</h2>
+        <p class="cb-body" style="margin-bottom:24px">Arrancamos con contexto desde el día 1: sin meses de onboarding ni curva de aprendizaje. Nos comprometemos con el resultado como si fuéramos parte de tu equipo.</p>
+        <a class="cb-btn cb-btn--primary cb-btn--lg" href="#contacto">Quiero saber más</a>
+      </div>
+      <div class="cb-grid cb-grid--2">
+        <div class="cb-card"><div class="cb-stat__num">+30K€</div><div class="cb-stat__label">Ahorro anual vs CTO onsite</div></div>
+        <div class="cb-card"><div class="cb-stat__num">Día 1</div><div class="cb-stat__label">Equipo operativo</div></div>
+        <div class="cb-card"><div class="cb-stat__num">100K</div><div class="cb-stat__label">Usuarios soportados</div></div>
+        <div class="cb-card"><div class="cb-stat__num">15+</div><div class="cb-stat__label">Años de experiencia</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cb-section" id="contacto">
+  <div class="cb-container">
+    <div class="band">
+      <img src="../brand/logos/icon-white.png" alt="" style="height:64px;margin-bottom:18px">
+      <h2 class="cb-h2" style="color:#fff;margin-bottom:12px">¿Colaboramos?</h2>
+      <p class="cb-lead" style="color:rgba(255,255,255,.9);max-width:520px;margin:0 auto 26px">Desde el diagnóstico hasta el escalado, nos integramos donde más valor aportamos.</p>
+      <a class="cb-btn cb-btn--on-dark cb-btn--lg" href="mailto:hola@collybrix.com">Escríbenos</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="cb-footer">
+  <div class="cb-container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
+    <img src="../brand/logos/lockup-horizontal-white.png" alt="Collybrix" style="height:28px">
+    <div style="font-size:.875rem">FIRST DO IT · THEN DO IT RIGHT · THEN DO IT BETTER</div>
+    <div style="font-size:.875rem">© 2025 Collybrix Aceleradora, S.L.</div>
+  </div>
+</footer>
+
+</body>
+</html>

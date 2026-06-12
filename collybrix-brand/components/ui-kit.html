@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collybrix · UI Kit</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../components/components.css">
+<style>
+  body { margin:0; background: var(--cb-bg-light); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+  .block { background:#fff; border:1px solid var(--cb-line); border-radius: var(--cb-radius-lg); padding: 28px; margin-bottom: 24px; }
+  .block > h3 { margin-top: 0; }
+  .swatches { display:grid; grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap: 12px; }
+  .sw { border-radius: 12px; overflow:hidden; border:1px solid var(--cb-line); font-size:12px; }
+  .sw .chip { height: 64px; }
+  .sw .meta { padding: 8px 10px; }
+  .sw .meta b { display:block; font-family: var(--cb-font-display); }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .logos { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; }
+  .logos .tile { border-radius:14px; padding:22px; display:grid; place-items:center; min-height:120px; }
+  .dark { background: var(--cb-surface-dark); }
+  .light { background:#fff; border:1px solid var(--cb-line); }
+  .grad { background: var(--cb-gradient-brand); }
+  .logos img { max-height:64px; max-width:100%; }
+  code { background: var(--cb-surface-2); padding:2px 6px; border-radius:6px; font-size:.85em; color: var(--cb-teal-700); }
+</style>
+</head>
+<body class="cb">
+<div class="wrap">
+  <div class="row" style="margin-bottom:28px">
+    <img src="../brand/logos/lockup-horizontal-ink.png" alt="Collybrix" style="height:40px">
+    <span class="cb-badge">Design System · UI Kit</span>
+  </div>
+
+  <!-- LOGOS -->
+  <div class="block">
+    <h3 class="cb-h3">Logotipos</h3>
+    <p class="cb-muted">Color y blanco sobre fondos oscuros/degradado · tinta sobre fondos claros.</p>
+    <div class="logos">
+      <div class="tile dark"><img src="../brand/logos/icon-color.png"></div>
+      <div class="tile dark"><img src="../brand/logos/icon-white.png"></div>
+      <div class="tile light"><img src="../brand/logos/icon-ink.png"></div>
+      <div class="tile dark"><img src="../brand/logos/lockup-vertical-color.png"></div>
+      <div class="tile grad"><img src="../brand/logos/lockup-vertical-white.png"></div>
+      <div class="tile light"><img src="../brand/logos/lockup-vertical-ink.png"></div>
+      <div class="tile dark"><img src="../brand/logos/lockup-horizontal-color.png"></div>
+      <div class="tile grad"><img src="../brand/logos/lockup-horizontal-white.png"></div>
+      <div class="tile light"><img src="../brand/logos/lockup-horizontal-ink.png"></div>
+    </div>
+  </div>
+
+  <!-- PALETA -->
+  <div class="block">
+    <h3 class="cb-h3">Paleta</h3>
+    <div class="swatches" id="sw"></div>
+  </div>
+
+  <!-- DEGRADADOS -->
+  <div class="block">
+    <h3 class="cb-h3">Degradados</h3>
+    <div class="cb-grid cb-grid--3">
+      <div style="height:90px;border-radius:14px;background:var(--cb-gradient-brand)"></div>
+      <div style="height:90px;border-radius:14px;background:var(--cb-gradient-bright)"></div>
+      <div style="height:90px;border-radius:14px;background:var(--cb-gradient-soft);border:1px solid var(--cb-line)"></div>
+    </div>
+    <p class="cb-muted" style="margin-top:10px"><code>--cb-gradient-brand</code> · <code>--cb-gradient-bright</code> · <code>--cb-gradient-soft</code></p>
+  </div>
+
+  <!-- TIPOGRAFÍA -->
+  <div class="block">
+    <h3 class="cb-h3">Tipografía</h3>
+    <p class="cb-muted">Montserrat (titulares) · Nunito (cuerpo)</p>
+    <h1 class="cb-h1">Construye, lanza, escala</h1>
+    <h2 class="cb-h2">Construye, lanza, escala</h2>
+    <h3 class="cb-h3">Construye, lanza, escala</h3>
+    <p class="cb-lead">Lead · No somos una consultora. Somos tus co-fundadores técnicos.</p>
+    <p class="cb-body">Body · Arrancamos con contexto desde el día uno, sin meses de onboarding ni curva de aprendizaje. Nos comprometemos con el resultado como parte de tu equipo.</p>
+    <p class="cb-gradient-text cb-h2">Texto con degradado</p>
+  </div>
+
+  <!-- BOTONES -->
+  <div class="block">
+    <h3 class="cb-h3">Botones</h3>
+    <div class="row">
+      <a class="cb-btn cb-btn--primary">Primary</a>
+      <a class="cb-btn cb-btn--solid">Solid</a>
+      <a class="cb-btn cb-btn--outline">Outline</a>
+      <a class="cb-btn cb-btn--ghost">Ghost</a>
+      <a class="cb-btn cb-btn--primary cb-btn--lg">Large</a>
+      <a class="cb-btn cb-btn--solid cb-btn--sm">Small</a>
+    </div>
+    <div class="row cb-surface-dark" style="margin-top:14px;padding:16px;border-radius:14px">
+      <a class="cb-btn cb-btn--on-dark">On dark</a>
+      <a class="cb-btn cb-btn--outline cb-btn--on-dark">Outline on dark</a>
+    </div>
+  </div>
+
+  <!-- CARDS / BADGES -->
+  <div class="block">
+    <h3 class="cb-h3">Cards & badges</h3>
+    <div class="cb-grid cb-grid--3">
+      <div class="cb-card cb-card--hover"><div class="cb-card__icon">◆</div><h4 class="cb-h4">Card</h4><p class="cb-body">Tarjeta con icono de marca.</p></div>
+      <div class="cb-card cb-card--dark"><div class="cb-card__icon">▣</div><h4 class="cb-h4" style="color:#fff">Card dark</h4><p class="cb-body" style="color:var(--cb-on-dark-muted)">Variante oscura.</p></div>
+      <div class="cb-card" style="display:flex;gap:8px;flex-wrap:wrap;align-content:start">
+        <span class="cb-badge">Default</span>
+        <span class="cb-badge cb-badge--accent">Accent</span>
+        <span class="cb-badge cb-badge--dark">Dark</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="block">
+    <h3 class="cb-h3">Formulario</h3>
+    <div class="cb-grid cb-grid--2">
+      <div class="cb-field"><label class="cb-label">Nombre</label><input class="cb-input" placeholder="Tu nombre"></div>
+      <div class="cb-field"><label class="cb-label">Email</label><input class="cb-input" placeholder="tu@email.com"></div>
+      <div class="cb-field" style="grid-column:1/-1"><label class="cb-label">Mensaje</label><textarea class="cb-textarea" rows="3" placeholder="Cuéntanos tu proyecto"></textarea></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const colors = [
+    ['navy-900','#07375C'],['navy-800','#0B446F'],['blue-800','#134977'],
+    ['teal-700','#1F7294'],['teal-500','#2D88A0'],['teal-400','#369DAE'],
+    ['cyan-500','#48C8CB'],['cyan-400','#59F3E7'],['cyan-300','#71E5E2'],
+    ['mint-300','#ACF9F3'],['mint-100','#E3FFFD'],
+    ['ink','#1A2332'],['muted','#6B7B8D'],
+    ['success','#2ECC71'],['danger','#E74C3C'],['warning','#F4A734'],
+  ];
+  document.getElementById('sw').innerHTML = colors.map(([n,h]) =>
+    `<div class="sw"><div class="chip" style="background:${h}"></div><div class="meta"><b>${n}</b>${h}</div></div>`
+  ).join('');
+</script>
+</body>
+</html>
